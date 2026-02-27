@@ -1,182 +1,182 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title> FUN ❤️✈️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celebrating Manimozhi</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      color: white;
-      background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
-      background-size: cover;
-      background-position: center;
-    }
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg,#eef2f7,#dfe9f3);
+    margin:0;
+    padding:20px;
+}
 
-    .container {
-      background: rgba(0,0,0,0.55);
-      min-height: 100vh;
-      padding: 30px 20px;
-    }
+h1{
+    margin-top:10px;
+}
 
-    h1 { margin-bottom: 5px; }
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 520px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    font-size: 20px;
+    display: none;
+    animation: fadeIn 0.7s ease;
+}
 
-    .option {
-      display: block;
-      background: white;
-      color: #333;
-      margin: 12px auto;
-      padding: 14px;
-      width: 260px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 16px;
-      transition: 0.25s;
-    }
+.highlight {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0078D4;
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
 
-    .option:hover {
-      transform: scale(1.05);
-      background: #ffe6f0;
-    }
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(0,120,212,0.4);}
+    to { text-shadow: 0 0 22px rgba(0,120,212,0.9);}
+}
 
-    #result { font-size: 18px; margin-top: 10px; }
+button {
+    padding: 12px 22px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #0078D4;
+    color: white;
+    cursor: pointer;
+    margin: 6px;
+}
 
-    #score { margin-top: 10px; font-size: 16px; }
+button:hover {
+    background-color: #005fa3;
+}
 
-    #countdown { margin-top: 10px; font-size: 18px; }
-  </style>
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(15px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+#confettiCanvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
 </head>
 <body>
 
-<div class="container">
-  <h1>🌍 Trip Surprise Quiz</h1>
-  <p id="question"></p>
-  <div id="options"></div>
-  <p id="result"></p>
-  <p id="score"></p>
-  <p id="countdown"></p>
+<h1>✨ Journey of Excellence ✨</h1>
+
+<div class="card">
+She faced failures… but never lost the hunger to succeed 🔥<br><br>
+That hunger brought her to <b>SG</b>.
 </div>
 
-<!-- Sound Effects -->
-<audio id="correctSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_401.mp3"></audio>
-<audio id="winSound" src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_279.mp3"></audio>
+<div class="card">
+Hard work. Dedication. Relentless effort.<br><br>
+In a short time, she became a <b>direct employee</b> 💪
+</div>
 
-<!-- Confetti Library -->
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<div class="card">
+Pressure came. Challenges stayed.<br><br>
+But in <b>CCO & Cockpits</b>… she didn’t just work — she <b>rocked it</b> 🚀
+</div>
+
+<div class="card">
+Then came a new challenge…<br>
+<b>ASIA CMF</b> — not her comfort zone.<br><br>
+Yet she stepped in, adapted, and <b>registered her brand</b> ⭐
+<br><br>
+From listening to “Idhuvum Kadandhu Pogum”… to becoming an inspiration.
+</div>
+
+<div class="card" id="final">
+<div class="highlight">MANIMOZHI</div>
+<br>
+She is not just a team member anymore…<br><br>
+🌟 <b>She is a LEAD now.</b> 🌟
+</div>
+
+<div>
+<button onclick="nextCard()">Next</button>
+<button onclick="toggleMusic()">🎵 Music</button>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b5bb0c9c8.mp3?filename=success-fanfare-trumpets-6185.mp3">
+</audio>
 
 <script>
-const tripDate = new Date("March 12, 2026"); // CHANGE DATE HERE
-
-const quiz = [
-  {
-    q: "This destination is most blessed in the month of March? 🌴",
-    options: ["Thailand", "Indonesia", "Maldives", "Vietnam"],
-    answer: "Indonesia"
-  },
-  {
-    q: "Which island Sneha the explorer is visiting? 🏝️",
-    options: ["Phuket", "Bali", "Lombok", "Langkawi"],
-    answer: "Bali"
-  },
-  {
-    q: "Famous rice terraces & peaceful vibes 🌾",
-    options: ["Kuta", "Ubud", "Seminyak", "Canggu"],
-    answer: "Ubud"
-  },
-  {
-    q: "Sunrise hike on Mount ____ ⛰️",
-    options: ["Agung", "Batur", "Rinjani", "Merapi"],
-    answer: "Batur"
-  },
-  {
-    q: "Must-try dish 🍚",
-    options: ["Pad Thai", "Nasi Goreng", "Pho", "Biryani"],
-    answer: "Nasi Goreng"
-  }
-];
-
 let current = 0;
-let score = 0;
+const cards = document.querySelectorAll(".card");
 
-function loadQuestion() {
-  document.getElementById("question").innerText = quiz[current].q;
-  const optionsDiv = document.getElementById("options");
-  optionsDiv.innerHTML = "";
-
-  quiz[current].options.forEach(option => {
-    const btn = document.createElement("div");
-    btn.innerText = option;
-    btn.className = "option";
-    btn.onclick = () => checkAnswer(option);
-    optionsDiv.appendChild(btn);
-  });
-
-  document.getElementById("score").innerText = "Score: " + score;
-}
-
-function checkAnswer(selected) {
-  if (selected === quiz[current].answer) {
-    score++;
-    document.getElementById("correctSound").play();
-    document.getElementById("result").innerText = "Correct! ✨";
-  } else {
-    document.getElementById("result").innerText = "Oops! Try again 😉";
-    return;
-  }
-
-  current++;
-
-  if (current < quiz.length) {
-    setTimeout(() => {
-      document.getElementById("result").innerText = "";
-      loadQuestion();
-    }, 700);
-  } else {
-    showFinalScreen();
-  }
-}
-
-function showFinalScreen() {
-  document.getElementById("winSound").play();
-
-  confetti({
-    particleCount: 200,
-    spread: 100
-  });
-
-  document.querySelector(".container").innerHTML =
-    `<h1>🎉 Surprise! 🎉</h1>
-     <h2> Time to pack <span style="color:#FFD700">BALI 🌴</span></h2>
-     <p>You scored ${score}/${quiz.length} ❤️</p>
-     <h3 id="countdown"></h3>
-     <p>Time for the explorer to fly ✈️💖</p>`;
-     
-  startCountdown();
-}
-
-function startCountdown() {
-  const timer = setInterval(() => {
-    const now = new Date();
-    const diff = tripDate - now;
-
-    if (diff <= 0) {
-      document.getElementById("countdown").innerText = "It’s travel day!!! ✈️❤️";
-      clearInterval(timer);
-      return;
+function nextCard() {
+    if (current < cards.length) {
+        cards[current].style.display = "block";
+        if(current === cards.length - 1){
+            startConfetti();
+        }
+        current++;
     }
-
-    const days = Math.floor(diff / (1000*60*60*24));
-    const hours = Math.floor((diff / (1000*60*60)) % 24);
-
-    document.getElementById("countdown").innerText =
-      "Trip begins in " + days + " days & " + hours + " hours ✈️";
-  }, 1000);
 }
 
-loadQuestion();
+// Auto reveal every 5 seconds
+setInterval(() => {
+    if(current < cards.length){
+        nextCard();
+    }
+}, 5000);
+
+// Music toggle
+const music = document.getElementById("bgMusic");
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+
+// 🎉 Confetti animation
+const canvas = document.getElementById("confettiCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function startConfetti(){
+    for(let i=0;i<150;i++){
+        pieces.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height - canvas.height,
+            size: Math.random()*8+4,
+            speed: Math.random()*3+2
+        });
+    }
+    requestAnimationFrame(updateConfetti);
+}
+
+function updateConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+        p.y += p.speed;
+        if(p.y > canvas.height) p.y = -10;
+    });
+    requestAnimationFrame(updateConfetti);
+}
 </script>
 
 </body>
-
 </html>
